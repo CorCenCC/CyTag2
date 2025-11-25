@@ -119,7 +119,7 @@ class Paragraph:
     def cg_output(self, cg_readings):
         """ Given a set of CG-formatted readings, run VISL CG-3 """
         vislcg3_location = shutil.which("vislcg3")
-        cg_process = subprocess.Popen([vislcg3_location, '--soft-limit', '45', '--hard-limit', "100", "-B", "-v", '0', '-g', '{}/grammar/cy_grammar_2021'.format(os.path.dirname(os.path.abspath(__file__)))], stdin=subprocess.PIPE,stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        cg_process = subprocess.Popen([vislcg3_location, '--soft-limit', '45', '--hard-limit', "100", "--no-break", "-v", '0', '-g', '{}/grammar/cy_grammar_2021'.format(os.path.dirname(os.path.abspath(__file__)))], stdin=subprocess.PIPE,stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         cg_output, cg_error = cg_process.communicate(input=cg_readings.encode("utf-8"))
         if b"Grammar could not be parsed" in cg_error:
             err_msg = cg_error.decode("utf-8")

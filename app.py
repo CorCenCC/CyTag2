@@ -44,7 +44,7 @@ def ask_user(language, lex_refresh):
                 lexica = click.prompt("\nAil-adeiladwch y lecsica y tro cyntaf i chi rhedeg y cod.\nDylsech ail-adeiladu hefyd os fu newidiadau i'r geiriaduron ers y tro diwethaf i chi rhedeg y cod..\n\n(Os nad ydych yn sicr, dewiswch [I] i ail-adeiladu - does dim i'w golli ond amser!)\n\nTeipiwch [I] i ail-adeiladu, neu [N] i rhedeg y cod heb ail-adeiladu.")
         else:
             lexica = "n"
-b
+
     else:
         output_name = click.prompt("\n\nPlease type a name for the output directory")
         if lex_refresh != "done":
