@@ -132,7 +132,7 @@ class Paragraph:
     def cg_output_trace(self, cg_readings):
         """ Given a set of CG-formatted readings, run VISL CG-3 with trace turned on"""
         vislcg3_location = shutil.which("vislcg3")
-        cg_process = subprocess.Popen([vislcg3_location, '--soft-limit', '45', '--hard-limit', "100", "--trace", "-B", "-v", '0', '-g', '{}/grammar/cy_grammar_2021'.format(os.path.dirname(os.path.abspath(__file__)))], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        cg_process = subprocess.Popen([vislcg3_location, '--soft-limit', '45', '--hard-limit', "100", "--trace", "--no-break", "-v", '0', '-g', '{}/grammar/cy_grammar_2021'.format(os.path.dirname(os.path.abspath(__file__)))], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         cg_output = cg_process.communicate(input=cg_readings.encode("utf-8"))[0]
         return cg_output.decode("utf-8")
 
